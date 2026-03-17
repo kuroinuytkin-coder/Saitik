@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Движение Первых | Лендинг</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #e30613;
+      --primary-hover: #b9050f;
+      --primary-light: #ffebec;
+      --secondary: #1a419b;
+      --secondary-dark: #0f2a66;
+      --bg: #f8fafc;
+      --text: #1e293b;
+      --light-text: #64748b;
+      --white: #ffffff;
+      --radius: 24px;
+      --shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.05), 0 8px 15px -6px rgba(0, 0, 0, 0.05);
+      --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    header {
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(15px);
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 1000;
+      border-bottom: 1px solid rgba(0,0,0,0.05);
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 85px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      font-size: 1.3rem;
+      color: var(--primary);
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 25px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: var(--transition);
+      cursor: pointer;
+      padding: 8px 12px;
+      border-radius: 12px;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white !important;
+      padding: 12px 28px;
+      border-radius: var(--radius);
+      font-weight: 600;
+      transition: var(--transition);
+      display: inline-block;
+      border: none;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 15px rgba(227, 6, 19, 0.25);
+    }
+
+    .btn-outline {
+      border: 2px solid #e2e8f0;
+      color: var(--text) !important;
+      padding: 10px 28px;
+      border-radius: var(--radius);
+      font-weight: 600;
+      transition: var(--transition);
+      cursor: pointer;
+      background: transparent;
+      text-decoration: none;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--primary);
+      color: var(--primary) !important;
+      background: var(--primary-light);
+    }
+
+    .hero {
+      padding: 180px 0 100px;
+      text-align: center;
+      background: radial-gradient(circle at top right, #fff1f1, transparent), radial-gradient(circle at bottom left, #f0f4ff, transparent);
+      position: relative;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.8rem, 6vw, 4.5rem);
+      line-height: 1.1;
+      margin-bottom: 24px;
+      font-weight: 900;
+      letter-spacing: -2px;
+    }
+
+    .hero h1 span {
+      color: var(--primary);
+    }
+
+    .hero p {
+      font-size: 1.3rem;
+      color: var(--light-text);
+      max-width: 750px;
+      margin: 0 auto 40px;
+    }
+
+    .section {
+      padding: 100px 0;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .section-title h2 {
+      font-size: 2.8rem;
+      margin-bottom: 15px;
+      font-weight: 800;
+      letter-spacing: -1px;
+    }
+
+    .section-title p {
+      max-width: 600px;
+      margin: 0 auto;
+      color: var(--light-text);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+      margin-bottom: 50px;
+    }
+
+    .card {
+      background: var(--white);
+      padding: 35px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+      border: 1px solid rgba(0,0,0,0.02);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 25px 50px -12px rgba(0,0,0,0.08);
+    }
+
+    .card-img {
+      width: 100%;
+      height: 200px;
+      background: #f1f5f9;
+      border-radius: 16px;
+      margin-bottom: 25px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.5rem;
+      overflow: hidden;
+      object-fit: cover;
+    }
+
+    .card-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .card-icon {
+      width: 56px;
+      height: 56px;
+      background: var(--primary-light);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 25px;
+      color: var(--primary);
+      font-size: 1.5rem;
+    }
+
+    .card h3 {
+      margin-bottom: 15px;
+      font-size: 1.5rem;
+      font-weight: 700;
+    }
+
+    .card p {
+      color: var(--light-text);
+      font-size: 1rem;
+      margin-bottom: 20px;
+      flex-grow: 1;
+    }
+
+    .card-tag {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 50px;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      width: fit-content;
+    }
+
+    .stats-bar {
+      display: flex;
+      justify-content: space-around;
+      padding: 60px 0;
+      background: white;
+      border-radius: 40px;
+      box-shadow: var(--shadow);
+      margin-top: -50px;
+      position: relative;
+      z-index: 10;
+      flex-wrap: wrap;
+      gap: 30px;
+    }
+
+    .stat-item {
+      text-align: center;
+    }
+
+    .stat-value {
+      display: block;
+      font-size: 2.5rem;
+      font-weight: 900;
+      color: var(--primary);
+    }
+
+    .stat-label {
+      color: var(--light-text);
+      font-weight: 500;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+      margin-bottom: 100px;
+    }
+
+    .about-feature {
+      display: flex;
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+
+    .about-feature .icon {
+      flex-shrink: 0;
+      width: 48px;
+      height: 48px;
+      background: var(--secondary-dark);
+      color: white;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+    }
+
+    .team-grid {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      flex-wrap: wrap;
+      margin-top: 40px;
+    }
+
+    .team-item {
+      text-align: center;
+    }
+
+    .team-avatar {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      margin: 0 auto 15px;
+      background-size: cover;
+      background-position: center;
+    }
+
+    footer {
+      background: white;
+      padding: 80px 0 50px;
+      border-top: 1px solid #f1f5f9;
+    }
+
+    .event-meta {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 12px;
+      font-size: 0.85rem;
+      color: var(--light-text);
+      font-weight: 600;
+    }
+
+    @media (max-width: 992px) {
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+      .about-img {
+        order: -1;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .hero h1 { font-size: 2.5rem; }
+      .section-title h2 { font-size: 2.2rem; }
+      .stats-bar { padding: 40px 20px; }
+      .stat-item { width: 45%; }
+    }
+
+    #login-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.85);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 2000;
+      backdrop-filter: blur(12px);
+    }
+
+    .login-card {
+      background: white;
+      padding: 45px;
+      border-radius: 32px;
+      width: 90%;
+      max-width: 440px;
+      text-align: center;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    }
+
+    .form-group {
+      margin-bottom: 24px;
+      text-align: left;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 16px 20px;
+      border-radius: 14px;
+      border: 2px solid #f1f5f9;
+      outline: none;
+      font-size: 1rem;
+      transition: 0.3s;
+      background: #f8fafc;
+    }
+
+    .form-group input:focus {
+      border-color: var(--primary);
+      background: white;
+      box-shadow: 0 0 0 4px var(--primary-light);
+    }
+
+    .card, .stat-item, .about-text, .section-title {
+      opacity: 0;
+      transform: translateY(25px);
+      transition: all 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+
+    .card.revealed, .stat-item.revealed, .about-text.revealed, .section-title.revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+    @media (max-width: 768px) {
+      .mobile-menu-btn { display: block; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <nav>
+        <a href="#hero" class="logo">
+          <svg width="40" height="40" viewBox="0 0 100 100">
+            <circle cx="50" cy="50" r="50" fill="#e30613" />
+            <path d="M35 70V30L65 50L35 70Z" fill="white" />
+          </svg>
+          <span style="margin-left:8px; letter-spacing:-0.5px">Движение Первых <span style="font-weight:400; color:var(--text)">Клуб</span></span>
+        </a>
+        <div class="nav-links">
+          <a href="#hero">Главная</a>
+          <a href="#events">Мероприятия</a>
+          <a href="#directions">Проекты</a>
+          <a href="#about">О клубе</a>
+          <a onclick="openLogin()" class="btn-outline" style="padding: 10px 24px; font-size: 0.9rem; border-width: 1px">Войти</a>
+        </div>
+        <button class="mobile-menu-btn">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="hero" class="hero" style="scroll-margin-top: 85px;">
+      <div class="container">
+        <h1>Сделай первый шаг <br /><span>к своей мечте!</span></h1>
+        <p>Движение Первых — это место силы, где каждый студент находит свой путь, команду единомышленников и ресурсы для реализации самых смелых идей.</p>
+        <div style="display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;">
+          <a href="#events" class="btn-primary" style="padding: 20px 50px; font-size: 1.15rem;">Стать участником</a>
+          <a href="#about" class="btn-outline" style="padding: 20px 50px; font-size: 1.15rem;">Как это работает?</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="stats-bar">
+        <div class="stat-item"><span class="stat-value">1500+</span> <span class="stat-label">Резидентов</span></div>
+        <div class="stat-item"><span class="stat-value">12</span> <span class="stat-label">Направлений</span></div>
+        <div class="stat-item"><span class="stat-value">150+</span> <span class="stat-label">Событий в год</span></div>
+        <div class="stat-item"><span class="stat-value">40+</span> <span class="stat-label">Партнеров</span></div>
+      </div>
+
+      <div class="section-title" id="why">
+        <h2>Почему выбирают нас?</h2>
+        <p>Мы создаем возможности, которые не дают в учебниках. Твой путь в Движении начинается здесь.</p>
+      </div>
+      <div class="grid">
+        <div class="card"><div class="card-icon">📈</div><h3>Личностный рост</h3><p>Мастер-классы по публичным выступлениям, управлению временем и лидерству. Прокачивай навыки, востребованные в любой индустрии.</p></div>
+        <div class="card"><div class="card-icon">🌐</div><h3>Нетворкинг</h3><p>Знакомства с экспертами мирового уровня, топ-менеджерами и лидерами мнений. Твоя записная книжка станет в разы ценнее.</p></div>
+        <div class="card"><div class="card-icon">✈️</div><h3>Путешествия</h3><p>Лучшие активисты получают путевки на федеральные слеты, в молодежные лагеря и на экспедиции по всей стране.</p></div>
+      </div>
+    </div>
+
+    <section id="events" class="container section" style="scroll-margin-top: 85px;">
+      <div class="section-title">
+        <h2>Лента событий</h2>
+        <p>Успей зарегистрироваться — количество мест ограничено</p>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <div class="card-img"><img src="Photochki/Teatr.jpg" alt="Театр"></div>
+          <div class="card-tag">Культура</div>
+          <div class="event-meta"><span>22 марта</span><span>Главный холл</span></div>
+          <h3>Вечер современного театра</h3>
+          <p>Постановка от студентов академии искусств с последующим обсуждением и чаепитием.</p>
+          <button class="btn-outline" style="margin-top:auto">Регистрация</button>
+        </div>
+        <div class="card">
+          <div class="card-img"><img src="Photochki/Roboti.jfif" alt="Роботы"></div>
+          <div class="card-tag">Наука</div>
+          <div class="event-meta"><span>25 марта</span><span>Лаб 402</span></div>
+          <h3>Битва роботов: Start!</h3>
+          <p>Соревнования по программированию автономных мини-роботов среди первокурсников.</p>
+          <button class="btn-outline" style="margin-top:auto">Регистрация</button>
+        </div>
+        <div class="card">
+          <div class="card-img"><img src="Photochki/liders.jpg" alt="Лидерство"></div>
+          <div class="card-tag">Лидерство</div>
+          <div class="event-meta"><span>30 марта</span><span>ZOOM</span></div>
+          <h3>Как запустить свой проект?</h3>
+          <p>Встреча с основателем успешного стартапа о первых шагах в бизнесе и грантах.</p>
+          <button class="btn-outline" style="margin-top:auto">Регистрация</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="directions" class="container section" style="scroll-margin-top: 85px;">
+      <div class="section-title">
+        <h2>Наши направления</h2>
+        <p>12 способов проявить себя и изменить мир вокруг</p>
+      </div>
+      <div class="grid">
+        <div class="card"><h3 style="color: var(--primary)">Учись и познавай!</h3><p>Образование, знания и интеллектуальные викторины.</p><div style="margin-top:15px; font-weight:700; color:var(--secondary)">32 проекта →</div></div>
+        <div class="card"><h3 style="color: var(--primary)">Дерзай и открывай!</h3><p>Наука, технологии и искусственный интеллект.</p><div style="margin-top:15px; font-weight:700; color:var(--secondary)">18 проектов →</div></div>
+        <div class="card"><h3 style="color: var(--primary)">Благо твори!</h3><p>Волонтёрство, добрые дела и социальная помощь.</p><div style="margin-top:15px; font-weight:700; color:var(--secondary)">45 проектов →</div></div>
+        <div class="card"><h3 style="color: var(--primary)">Созидай и вдохновляй!</h3><p>Культура, современное искусство и дизайн.</p><div style="margin-top:15px; font-weight:700; color:var(--secondary)">21 проект →</div></div>
+        <div class="card"><h3 style="color: var(--primary)">Береги планету!</h3><p>Экология, переработка и защита окружающей среды.</p><div style="margin-top:15px; font-weight:700; color:var(--secondary)">12 проектов →</div></div>
+        <div class="card"><h3 style="color: var(--primary)">Будь здоров!</h3><p>Здоровый образ жизни, спорт и ментальное здоровье.</p><div style="margin-top:15px; font-weight:700; color:var(--secondary)">27 проектов →</div></div>
+      </div>
+    </section>
+
+    <section id="about" class="container section" style="scroll-margin-top: 85px;">
+      <div class="section-title">
+        <h2>О Движении в нашем ВУЗе</h2>
+        <p>Нас объединяет стремление быть полезными и созидать</p>
+      </div>
+      <div class="about-grid">
+        <div class="about-text">
+          <h3 style="font-size: 2rem; margin-bottom:25px;">Наша история и миссия</h3>
+          <p style="font-size:1.1rem; color:var(--light-text); margin-bottom:25px;">Мы открыли первичное отделение в 2023 году, и за это время превратились в крупнейшее студенческое сообщество университета. Наша миссия — создать пространство, где каждый студент, независимо от его специальности, сможет найти поддержку для своих начинаний.</p>
+          <div class="about-feature"><div class="icon">1</div><div><h4 style="font-weight:800;">Жизнь и достоинство</h4><p style="font-size:0.9rem; color:var(--light-text)">Уважаем личность каждого и строим отношения на доверии.</p></div></div>
+          <div class="about-feature"><div class="icon">2</div><div><h4 style="font-weight:800;">Созидательный труд</h4><p style="font-size:0.9rem; color:var(--light-text)">Мы не просто говорим, мы берем и делаем реальные проекты.</p></div></div>
+          <div class="about-feature"><div class="icon">3</div><div><h4 style="font-weight:800;">Добро и справедливость</h4><p style="font-size:0.9rem; color:var(--light-text)">Поддерживаем волонтерские инициативы и помогаем нуждающимся.</p></div></div>
+        </div>
+        <div class="about-img" style="background-image:url(Photochki/cat-eating-watermelon-watermelon.gif); background-size:cover; height:500px; border-radius:40px;"></div>
+      </div>
+
+      <div style="padding:80px; background:var(--primary-light); border-radius:40px; margin-bottom:100px; text-align:center;">
+        <h3 style="margin-bottom:20px; color:var(--primary)">Команда Первых</h3>
+        <div class="team-grid">
+          <div class="team-item"><div class="team-avatar" style="background-image:url(Photochki/Dima.png)"></div><h5 style="font-weight:800">Дмитрий</h5><p style="font-size:0.8rem; opacity:0.7">Председатель совета</p></div>
+          <div class="team-item"><div class="team-avatar" style="background-image:url(Photochki/Egor.png)"></div><h5 style="font-weight:800">Егор</h5><p style="font-size:0.8rem; opacity:0.7">Тимлид проектов</p></div>
+          <div class="team-item"><div class="team-avatar" style="background-image:url(Photochki/Anton.png)"></div><h5 style="font-weight:800">Антон</h5><p style="font-size:0.8rem; opacity:0.7">Медиа-менеджер</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container" style="padding: 0 0 120px;">
+      <div style="background: linear-gradient(135deg, var(--secondary), #000); color: white; padding: 80px 40px; border-radius: 48px; text-align: center; position: relative; overflow: hidden;">
+        <div style="position: absolute; top:-50px; right:-50px; width:200px; height:200px; background:var(--primary); opacity:0.2; border-radius:50%; filter:blur(50px);"></div>
+        <h2 style="font-size:3rem; margin-bottom:20px;">Будь первым!</h2>
+        <p style="font-size:1.25rem; margin-bottom:45px; opacity:0.8; max-width:600px; margin-left:auto; margin-right:auto;">Регистрация займет всего 2 минуты, а возможности останутся на всю жизнь.</p>
+        <form id="landingJoinForm" style="max-width:500px; margin:0 auto; display:flex; flex-direction:column; gap:15px; position:relative;">
+          <input type="text" placeholder="ФИО студента" required style="padding:20px; border-radius:18px; border:1px solid rgba(255,255,255,0.2); background:rgba(255,255,255,0.1); color:white; outline:none; transition:0.3s;">
+          <input type="email" placeholder="Учебный Email (@vuz.ru)" required style="padding:20px; border-radius:18px; border:1px solid rgba(255,255,255,0.2); background:rgba(255,255,255,0.1); color:white; outline:none; transition:0.3s;">
+          <button type="submit" class="btn-primary" style="background:white; color:var(--secondary) !important; font-size:1.1rem; padding:20px;">Отправить заявку</button>
+        </form>
+        <div id="successMsg" style="display:none; margin-top:30px; font-weight:700; font-size:1.4rem;">✨ Заявка принята! Жди письма на почту.</div>
+      </div>
+    </section>
+  </main>
+
+  <div id="login-overlay" onclick="closeLogin()">
+    <div class="login-card" onclick="event.stopPropagation()">
+      <h2 style="margin-bottom:10px; font-weight:900">Вход в систему</h2>
+      <p style="color:var(--light-text); margin-bottom:35px;">Используй учетную запись студента для доступа к событиям</p>
+      <form id="loginForm">
+        <div class="form-group"><label>Электронная почта</label><input type="email" placeholder="student@vuz.ru" required></div>
+        <div class="form-group"><label>Пароль</label><input type="password" placeholder="********" required></div>
+        <button type="submit" class="btn-primary" style="width:100%; padding:18px; margin-top:10px; font-size:1.1rem;">Войти в кабинет</button>
+      </form>
+      <div style="margin-top:30px; font-size:0.9rem; color:var(--light-text);">Потеряли доступ? <a href="#" style="color:var(--primary); font-weight:600">Восстановить</a></div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:40px;">
+        <div style="max-width:350px">
+          <div class="logo" style="margin-bottom:20px; color:var(--text)"><svg width="30" height="30" viewBox="0 0 100 100"><circle cx="50" cy="50" r="50" fill="#e30613"/><path d="M35 70V30L65 50L35 70Z" fill="white"/></svg><span>Движение Первых</span></div>
+          <p style="color:var(--light-text); margin-bottom:20px">Будь в движении. Будь первым. Российское движение детей и молодежи в стенах нашего университета.</p>
+          <p style="font-weight:700; color:var(--secondary)">ул. Пушкина, 34, Офис 111</p>
+        </div>
+        <div style="display:grid; grid-template-columns:repeat(2,120px); gap:40px;">
+          <div style="display:flex; flex-direction:column; gap:15px;"><h5 style="font-weight:800">Разделы</h5><a href="#events" style="color:var(--light-text); text-decoration:none">Мероприятия</a><a href="#directions" style="color:var(--light-text); text-decoration:none">Проекты</a><a href="#about" style="color:var(--light-text); text-decoration:none">О клубе</a></div>
+          <div style="display:flex; flex-direction:column; gap:15px;"><h5 style="font-weight:800">Мы в сети</h5><a href="#" style="color:var(--light-text); text-decoration:none">ВКонтакте</a><a href="#" style="color:var(--light-text); text-decoration:none">Telegram</a><a href="#" style="color:var(--light-text); text-decoration:none">Дзен</a></div>
+        </div>
+      </div>
+      <div style="margin-top:80px; padding-top:30px; border-top:1px solid #f1f5f9; text-align:center; color:var(--light-text); font-size:0.9rem;">&copy; 2026 Студенческий Клуб «Движение Первых». Все права защищены.</div>
+    </div>
+  </footer>
+
+  <script>
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+
+    function openLogin() {
+      document.getElementById('login-overlay').style.display = 'flex';
+      document.body.style.overflow = 'hidden';
+    }
+    function closeLogin() {
+      document.getElementById('login-overlay').style.display = 'none';
+      document.body.style.overflow = 'auto';
+    }
+
+    document.getElementById('loginForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      closeLogin();
+      alert('Это дизайн а не рабочий вариант ;)');
+    });
+
+    document.getElementById('landingJoinForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      this.style.opacity = '0';
+      setTimeout(() => {
+        this.style.display = 'none';
+        document.getElementById('successMsg').style.display = 'block';
+      }, 300);
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('revealed');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.card, .stat-item, .about-text, .section-title').forEach(el => {
+      observer.observe(el);
+    });
+  </script>
+</body>
+</html>
